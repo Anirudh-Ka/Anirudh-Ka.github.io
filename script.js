@@ -19,15 +19,15 @@
   };
 
   /* ---------- palette ---------- */
-  const THEMES = ['netrunner', 'neon', 'amber', 'toxic', 'ice'];
+  const THEMES = ['lime', 'blue', 'pink', 'orange'];
   const applyTheme = (t) => {
-    if (t === 'netrunner') document.documentElement.removeAttribute('data-theme');
+    if (t === 'lime') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('ak-theme-v2', t); } catch (_) {}
+    try { localStorage.setItem('ak-theme-v3', t); } catch (_) {}
   };
-  let theme = 'netrunner';
-  try { theme = localStorage.getItem('ak-theme-v2') || 'netrunner'; } catch (_) {}
-  if (!THEMES.includes(theme)) theme = 'netrunner';
+  let theme = 'lime';
+  try { theme = localStorage.getItem('ak-theme-v3') || 'lime'; } catch (_) {}
+  if (!THEMES.includes(theme)) theme = 'lime';
   applyTheme(theme);
   $('#theme-btn').addEventListener('click', () => {
     theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
@@ -108,11 +108,11 @@
   boot.addEventListener('keydown', e => { if (e.key === 'Escape') finishBoot(); });
   setTimeout(finishBoot, 6500); // hard cap
 
-  /* ---------- neural network canvas ---------- */
+  /* ---------- geometric shape field ---------- */
   const canvas = $('#net'), ctx = canvas.getContext('2d');
-  let W, H, nodes = [], mouse = { x: -9999, y: -9999 }, dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H, shapes = [], mouse = { x: -9999, y: -9999 }, dpr = Math.min(devicePixelRatio || 1, 2);
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  let col1 = cssVar('--c1'), col2 = cssVar('--c2');
+  let col1 = cssVar('--c1'), col2 = cssVar('--c2'), col3 = cssVar('--c3'), paper = cssVar('--paper');
   const hexToRgb = (h) => {
     h = h.replace('#', '');
     if (h.length === 3) h = h.split('').map(x => x + x).join('');
@@ -120,19 +120,21 @@
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
   let rgb1 = hexToRgb(col1), rgb2 = hexToRgb(col2);
-  const refreshColors = () => { col1 = cssVar('--c1'); col2 = cssVar('--c2'); rgb1 = hexToRgb(col1); rgb2 = hexToRgb(col2); };
+  const refreshColors = () => { col1 = cssVar('--c1'); col2 = cssVar('--c2'); col3 = cssVar('--c3'); rgb1 = hexToRgb(col1); rgb2 = hexToRgb(col2); };
   new MutationObserver(refreshColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 
+  const KINDS = ['ring', 'disc', 'tri', 'slab', 'plus'];
   const resize = () => {
     W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(140, Math.floor((W * H) / 14000));
-    nodes = Array.from({ length: count }, () => ({
+    const count = Math.min(18, Math.max(8, Math.floor((W * H) / 90000)));
+    shapes = Array.from({ length: count }, (_, i) => ({
+      kind: KINDS[i % KINDS.length], ci: i % 4,
       x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
-      r: 1 + Math.random() * 1.6, phase: Math.random() * Math.PI * 2,
+      vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+      r: 30 + Math.random() * 90, rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .003,
     }));
   };
   resize();
@@ -140,13 +142,23 @@
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
 
-  // signal pulses that travel along edges
-  const pulses = [];
   let frames = 0, lastFps = performance.now(), fps = 0;
   const fpsEl = $('#hud-fps');
-  const LINK = 130;
   let paused = false;
   document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+  function drawShape(s, color, alpha) {
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot); ctx.globalAlpha = alpha;
+    ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = Math.max(6, s.r * .22);
+    switch (s.kind) {
+      case 'ring': ctx.beginPath(); ctx.arc(0, 0, s.r, 0, Math.PI * 2); ctx.stroke(); break;
+      case 'disc': ctx.beginPath(); ctx.arc(0, 0, s.r * .6, 0, Math.PI * 2); ctx.fill(); break;
+      case 'tri': ctx.beginPath(); ctx.moveTo(0, -s.r); ctx.lineTo(s.r * .9, s.r * .7); ctx.lineTo(-s.r * .9, s.r * .7); ctx.closePath(); ctx.fill(); break;
+      case 'slab': ctx.transform(1, 0, -0.3, 1, 0, 0); ctx.fillRect(-s.r, -s.r * .35, s.r * 2, s.r * .7); break;
+      case 'plus': ctx.fillRect(-s.r * .5, -3, s.r, 6); ctx.fillRect(-3, -s.r * .5, 6, s.r); break;
+    }
+    ctx.restore();
+  }
 
   function draw(t) {
     requestAnimationFrame(draw);
@@ -154,58 +166,21 @@
     frames++;
     if (t - lastFps > 1000) { fps = frames; frames = 0; lastFps = t; fpsEl.textContent = `${fps} FPS`; }
     ctx.clearRect(0, 0, W, H);
-
-    const scrollY = window.scrollY;
-    const drift = scrollY * 0.00015;
-
-    for (const n of nodes) {
-      n.x += n.vx; n.y += n.vy + Math.sin(t * .0006 + n.phase) * .05;
-      // mouse repulsion
-      const dx = n.x - mouse.x, dy = n.y - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < 22000) { const f = (1 - d2 / 22000) * .8; n.x += dx / Math.sqrt(d2 + 1) * f; n.y += dy / Math.sqrt(d2 + 1) * f; }
-      if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
-      if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+    // registration-mark grid
+    ctx.globalAlpha = .12; ctx.fillStyle = paper;
+    const step = 140, ox = (scrollY * .2) % step;
+    for (let x = 20; x < W; x += step) for (let y = 20 - ox; y < H + step; y += step) { ctx.fillRect(x - 4, y, 9, 1); ctx.fillRect(x, y - 4, 1, 9); }
+    ctx.globalAlpha = 1;
+    const cols = [col1, col2, col3, paper];
+    for (const s of shapes) {
+      s.x += s.vx; s.y += s.vy; s.rot += s.vr;
+      const dx = s.x - mouse.x, dy = s.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 40000) { const f = (1 - d2 / 40000) * 1.2; s.x += dx / Math.sqrt(d2 + 1) * f; s.y += dy / Math.sqrt(d2 + 1) * f; }
+      const m = s.r + 40;
+      if (s.x < -m) s.x = W + m; else if (s.x > W + m) s.x = -m;
+      if (s.y < -m) s.y = H + m; else if (s.y > H + m) s.y = -m;
+      drawShape(s, cols[s.ci], s.ci === 3 ? .10 : .16);
     }
-
-    // edges
-    ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
-        if (d < LINK) {
-          const alpha = (1 - d / LINK) * .35;
-          const nearMouse = Math.hypot((a.x + b.x) / 2 - mouse.x, (a.y + b.y) / 2 - mouse.y) < 180;
-          const c = nearMouse ? rgb2 : rgb1;
-          ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha + (nearMouse ? .25 : 0)})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          if (Math.random() < 0.0006 && pulses.length < 24) pulses.push({ a, b, p: 0, s: .01 + Math.random() * .02 });
-        }
-      }
-    }
-
-    // pulses
-    for (let k = pulses.length - 1; k >= 0; k--) {
-      const q = pulses[k]; q.p += q.s;
-      if (q.p >= 1) { pulses.splice(k, 1); continue; }
-      const x = q.a.x + (q.b.x - q.a.x) * q.p, y = q.a.y + (q.b.y - q.a.y) * q.p;
-      ctx.fillStyle = `rgba(${rgb2[0]},${rgb2[1]},${rgb2[2]},.95)`;
-      ctx.shadowColor = col2; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    // nodes
-    for (const n of nodes) {
-      const near = Math.hypot(n.x - mouse.x, n.y - mouse.y) < 160;
-      const c = near ? rgb2 : rgb1;
-      ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${near ? .95 : .6})`;
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r + (near ? 1 : 0), 0, Math.PI * 2); ctx.fill();
-    }
-
-    // subtle parallax shift with scroll
-    canvas.style.transform = `translateY(${-drift * 200}px)`;
   }
   if (!reduced) requestAnimationFrame(draw); else fpsEl.textContent = 'STATIC';
 
@@ -408,7 +383,7 @@
   <span class="cmd">skills</span>      print the loadout
   <span class="cmd">contact</span>     uplink channels
   <span class="cmd">neofetch</span>    system info
-  <span class="cmd">theme</span> &lt;x&gt;   netrunner | neon | amber | toxic | ice
+  <span class="cmd">theme</span> &lt;x&gt;   lime | blue | pink | orange
   <span class="cmd">train</span>       simulate a GRPO step
   <span class="cmd">matrix</span>      ...
   <span class="cmd">clear</span>       clear terminal

@@ -19,15 +19,15 @@
   };
 
   /* ---------- palette ---------- */
-  const THEMES = ['neon', 'amber', 'toxic', 'ice'];
+  const THEMES = ['netrunner', 'neon', 'amber', 'toxic', 'ice'];
   const applyTheme = (t) => {
-    if (t === 'neon') document.documentElement.removeAttribute('data-theme');
+    if (t === 'netrunner') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('ak-theme', t); } catch (_) {}
+    try { localStorage.setItem('ak-theme-v2', t); } catch (_) {}
   };
-  let theme = 'neon';
-  try { theme = localStorage.getItem('ak-theme') || 'neon'; } catch (_) {}
-  if (!THEMES.includes(theme)) theme = 'neon';
+  let theme = 'netrunner';
+  try { theme = localStorage.getItem('ak-theme-v2') || 'netrunner'; } catch (_) {}
+  if (!THEMES.includes(theme)) theme = 'netrunner';
   applyTheme(theme);
   $('#theme-btn').addEventListener('click', () => {
     theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
@@ -408,7 +408,7 @@
   <span class="cmd">skills</span>      print the loadout
   <span class="cmd">contact</span>     uplink channels
   <span class="cmd">neofetch</span>    system info
-  <span class="cmd">theme</span> &lt;x&gt;   neon | amber | toxic | ice
+  <span class="cmd">theme</span> &lt;x&gt;   netrunner | neon | amber | toxic | ice
   <span class="cmd">train</span>       simulate a GRPO step
   <span class="cmd">matrix</span>      ...
   <span class="cmd">clear</span>       clear terminal
@@ -513,6 +513,55 @@
     kpos = e.key === KONAMI[kpos] ? kpos + 1 : (e.key === KONAMI[0] ? 1 : 0);
     if (kpos === KONAMI.length) { kpos = 0; toggleOverclock(); }
   });
+
+
+  /* ---------- biometric waveform ---------- */
+  const bw = $('#bio-wave');
+  if (bw && !reduced) {
+    const g = bw.getContext('2d'); const BW = bw.width, BH = bw.height;
+    const linkEl = $('#bio-link'), sigEl = $('#bio-sig');
+    let bx = 0; const pts = new Array(BW).fill(BH / 2);
+    const bioTick = (t) => {
+      requestAnimationFrame(bioTick);
+      if (paused) return;
+      // ECG-ish: baseline + periodic spike + noise
+      const phase = (t / 900) % 1;
+      let y = BH / 2 + Math.sin(t / 120) * 2 + (Math.random() - .5) * 3;
+      if (phase > .42 && phase < .46) y -= (phase - .42) / .04 * 22;
+      else if (phase >= .46 && phase < .52) y += 18 - (phase - .46) / .06 * 36;
+      else if (phase > .6 && phase < .7) y -= Math.sin((phase - .6) / .1 * Math.PI) * 6;
+      pts[bx] = y; bx = (bx + 2) % BW;
+      g.clearRect(0, 0, BW, BH);
+      g.strokeStyle = col1; g.lineWidth = 1.5; g.shadowColor = col1; g.shadowBlur = 6;
+      g.beginPath();
+      for (let i = 0; i < BW; i++) { const k = (bx + i) % BW; const px = i; const py = pts[k]; i ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke(); g.shadowBlur = 0;
+      g.fillStyle = col1; g.fillRect(BW - 2, pts[(bx - 2 + BW) % BW] - 1, 3, 3);
+      if ((t | 0) % 1400 < 20) { linkEl.textContent = (96 + Math.random() * 3.9).toFixed(1) + '%'; sigEl.textContent = `-${(38 + Math.random() * 9) | 0} dBm`; }
+    };
+    requestAnimationFrame(bioTick);
+  }
+
+  /* ---------- hex dump margin ---------- */
+  const hd = $('#hexdump');
+  if (hd) {
+    const hex = () => (Math.random() * 256 | 0).toString(16).padStart(2, '0');
+    const line = (addr) => `${addr.toString(16).padStart(4, '0')}  ${Array.from({ length: 4 }, hex).join(' ')}`;
+    let addr = 0x4a00;
+    const lines = Array.from({ length: 28 }, () => line(addr += 4));
+    hd.textContent = lines.join('\n');
+    if (!reduced) setInterval(() => { lines.shift(); lines.push(line(addr += 4)); hd.textContent = lines.join('\n'); }, 160);
+  }
+
+  /* ---------- random glitch pulses ---------- */
+  if (!reduced) {
+    const pulse = () => {
+      document.body.classList.add('glitching');
+      setTimeout(() => document.body.classList.remove('glitching'), 220);
+      setTimeout(pulse, 5000 + Math.random() * 9000);
+    };
+    setTimeout(pulse, 4000);
+  }
 
   /* ---------- misc ---------- */
   $('#year').textContent = new Date().getFullYear();

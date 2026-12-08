@@ -52,6 +52,13 @@
     <span class="hud-status__item" id="hud-scroll">SCR 000%</span>
   </div>
 
+  <div class="bio" aria-hidden="true">
+    <span class="bio__k">NEURAL LINK</span><span class="bio__v" id="bio-link">98.2%</span>
+    <span class="bio__k">SIGNAL</span><span class="bio__v" id="bio-sig">-41 dBm</span>
+    <canvas id="bio-wave" width="320" height="64"></canvas>
+  </div>
+  <div class="hexdump" id="hexdump" aria-hidden="true"></div>
+
   <!-- ===== NAV ===== -->
   <header class="nav" id="nav">
     <a href="#top" class="nav__logo" data-cursor="HOME">
@@ -115,7 +122,7 @@
     </section>
 
     <!-- ===== DOSSIER / ABOUT ===== -->
-    <section class="section" id="dossier">
+    <section class="section" id="dossier" data-code="SEC.01 // IDENTITY">
       <div class="section__head">
         <span class="section__num mono">01</span>
         <h2 class="section__title">DOSSIER</h2>
@@ -164,7 +171,7 @@
     </section>
 
     <!-- ===== PROJECTS / DATA SHARDS ===== -->
-    <section class="section" id="shards">
+    <section class="section" id="shards" data-code="SEC.02 // ARCHIVE">
       <div class="section__head">
         <span class="section__num mono">02</span>
         <h2 class="section__title">DATA SHARDS</h2>
@@ -184,10 +191,12 @@
           <ul class="shard__tags mono">
             <li>GRPO</li><li>LLM</li><li>Verifiable Rewards</li><li>Python</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka/code-repair-rl" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.05s">
@@ -200,10 +209,12 @@
           <ul class="shard__tags mono">
             <li>GRPO</li><li>NAS</li><li>Time Series</li><li>PatchTST</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <span class="shard__link shard__link--off">RESEARCH · PRE-REGISTERED</span>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.1s">
@@ -216,10 +227,12 @@
           <ul class="shard__tags mono">
             <li>RL Env</li><li>SQLite</li><li>Sandboxing</li><li>mlx-lm</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <span class="shard__link shard__link--off">ENVIRONMENT · WIP</span>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.15s">
@@ -232,10 +245,12 @@
           <ul class="shard__tags mono">
             <li>PINN</li><li>PyTorch</li><li>Fluid Dynamics</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka/PINN-Pipe-Network-Pressure" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.2s">
@@ -248,10 +263,12 @@
           <ul class="shard__tags mono">
             <li>IRL</li><li>Bayesian</li><li>MCMC</li><li>NumPy</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka/np_bayes_irl" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.25s">
@@ -264,10 +281,12 @@
           <ul class="shard__tags mono">
             <li>MaxEnt IRL</li><li>Planning</li><li>Python</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka/Grid-Navigation-using-MaxEnt-IRL" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard reveal" data-tilt style="--d:.3s">
@@ -280,10 +299,12 @@
           <ul class="shard__tags mono">
             <li>FastAPI</li><li>Claude API</li><li>n8n</li><li>Applied AI</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka/wholesale-po-pipeline" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
           </div>
           <span class="shard__glare"></span>
+          <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
         <article class="shard shard--feed reveal" style="--d:.35s">
@@ -295,6 +316,7 @@
           <ul id="gh-feed" class="feed mono">
             <li class="feed__loading">establishing uplink to api.github.com…</li>
           </ul>
+          <div class="shard__bar" aria-hidden="true"></div>
           <div class="shard__foot">
             <a class="shard__link" href="https://github.com/Anirudh-Ka" target="_blank" rel="noopener" data-cursor="JACK IN">ALL REPOS ↗</a>
           </div>
@@ -304,7 +326,7 @@
     </section>
 
     <!-- ===== AUGMENTS / SKILLS ===== -->
-    <section class="section" id="skills">
+    <section class="section" id="skills" data-code="SEC.03 // CAPABILITY">
       <div class="section__head">
         <span class="section__num mono">03</span>
         <h2 class="section__title">SKILLS</h2>
@@ -346,7 +368,7 @@
     </section>
 
     <!-- ===== LOGS / TIMELINE ===== -->
-    <section class="section" id="logs">
+    <section class="section" id="logs" data-code="SEC.04 // HISTORY">
       <div class="section__head">
         <span class="section__num mono">04</span>
         <h2 class="section__title">SYSTEM LOGS</h2>
@@ -421,7 +443,7 @@
     </section>
 
     <!-- ===== TERMINAL ===== -->
-    <section class="section" id="terminal">
+    <section class="section" id="terminal" data-code="SEC.05 // SHELL">
       <div class="section__head">
         <span class="section__num mono">05</span>
         <h2 class="section__title">TERMINAL</h2>
@@ -443,7 +465,7 @@
     </section>
 
     <!-- ===== UPLINK / CONTACT ===== -->
-    <section class="section" id="uplink">
+    <section class="section" id="uplink" data-code="SEC.06 // COMMS">
       <div class="section__head">
         <span class="section__num mono">06</span>
         <h2 class="section__title">UPLINK</h2>

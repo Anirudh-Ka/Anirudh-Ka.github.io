@@ -61,7 +61,7 @@
     <nav class="nav__links">
       <a href="#dossier" data-cursor="OPEN">01<span>/DOSSIER</span></a>
       <a href="#shards" data-cursor="OPEN">02<span>/PROJECTS</span></a>
-      <a href="#augments" data-cursor="OPEN">03<span>/STACK</span></a>
+      <a href="#skills" data-cursor="OPEN">03<span>/SKILLS</span></a>
       <a href="#logs" data-cursor="OPEN">04<span>/LOGS</span></a>
       <a href="#terminal" data-cursor="EXEC">05<span>/TERMINAL</span></a>
       <a href="#uplink" data-cursor="PING">06<span>/CONTACT</span></a>
@@ -77,8 +77,8 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero">
       <div class="hero__meta mono">
-        <span>// SUBJECT_ID: AK-2026</span>
-        <span>// CLEARANCE: PUBLIC</span>
+        <span>// PROFILE: ANIRUDH KATUPILLA</span>
+        <span>// FOCUS: RL · LLM POST-TRAINING</span>
         <span>// LOC: COLLEGE PARK, MD</span>
       </div>
 
@@ -91,8 +91,8 @@
 
       <p class="hero__blurb">
         Machine Learning grad student at the <b>University of Maryland</b>. I post-train LLMs with
-        reinforcement learning, build verifiable-reward environments, and occasionally force neural
-        networks to obey Navier–Stokes.
+        reinforcement learning, build verifiable-reward environments, and develop physics-informed
+        models for engineering problems.
       </p>
 
       <div class="hero__cta">
@@ -105,13 +105,13 @@
       </div>
 
       <div class="hero__stats">
-        <div class="stat"><span class="stat__n" data-count="7">0</span><span class="stat__l">RL SYSTEMS SHIPPED</span></div>
+        <div class="stat"><span class="stat__n" data-count="7">0</span><span class="stat__l">FEATURED PROJECTS</span></div>
         <div class="stat"><span class="stat__n" data-count="18">0</span><span class="stat__l">PUBLIC REPOS</span></div>
-        <div class="stat"><span class="stat__n" data-count="1">0</span><span class="stat__l">PHYSICS LAW ENFORCED</span></div>
-        <div class="stat"><span class="stat__n" data-count="99">0</span><span class="stat__l">% UPTIME ON COFFEE</span></div>
+        <div class="stat"><span class="stat__n" data-count="3">0</span><span class="stat__l">RL ENVIRONMENTS BUILT</span></div>
+        <div class="stat"><span class="stat__n" data-count="2">0</span><span class="stat__l">IRL METHODS IMPLEMENTED</span></div>
       </div>
 
-      <div class="hero__scroll mono" aria-hidden="true">SCROLL TO DECRYPT ▼</div>
+      <div class="hero__scroll mono" aria-hidden="true">SCROLL ▼</div>
     </section>
 
     <!-- ===== DOSSIER / ABOUT ===== -->
@@ -146,11 +146,11 @@
           <p>
             I work at the seam between <em>learning</em> and <em>verification</em>. Most of my recent
             projects share a shape: take a model, put it in an environment where the reward can't be
-            faked — a compiler, a SQL executor, a physics equation — and train it until it stops
-            cheating and starts being right.
+            faked — a compiler, a SQL executor, a physics equation — and train it until genuine correctness,
+            not reward exploitation, is what improves.
           </p>
           <p>
-            Before LLMs ate everything I was doing inverse reinforcement learning: recovering reward
+            Before LLM post-training, my focus was inverse reinforcement learning: recovering reward
             functions from expert demonstrations with Maximum Entropy IRL and nonparametric Bayesian
             methods. That background is why I care so much about <em>what</em> a model is optimizing,
             not just how fast.
@@ -180,7 +180,7 @@
             <span class="shard__status status-ok">● ACTIVE</span>
           </div>
           <h3 class="shard__title decrypt" data-text="code-repair-rl">code-repair-rl</h3>
-          <p class="shard__desc decrypt" data-text="RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model fixes broken programs; the test suite decides if it gets paid.">RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model fixes broken programs; the test suite decides if it gets paid.</p>
+          <p class="shard__desc decrypt" data-text="RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model repairs broken programs; the test suite is the reward signal.">RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model repairs broken programs; the test suite is the reward signal.</p>
           <ul class="shard__tags mono">
             <li>GRPO</li><li>LLM</li><li>Verifiable Rewards</li><li>Python</li>
           </ul>
@@ -304,16 +304,16 @@
     </section>
 
     <!-- ===== AUGMENTS / SKILLS ===== -->
-    <section class="section" id="augments">
+    <section class="section" id="skills">
       <div class="section__head">
         <span class="section__num mono">03</span>
-        <h2 class="section__title">AUGMENTS</h2>
+        <h2 class="section__title">SKILLS</h2>
         <span class="section__line"></span>
       </div>
 
       <div class="augments">
         <div class="aug-group panel reveal">
-          <div class="panel__tag mono">// CORE_ML</div>
+          <div class="panel__tag mono">// MACHINE LEARNING</div>
           <div class="aug" data-level="92"><span class="aug__name">Reinforcement Learning (GRPO, PPO, IRL)</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
           <div class="aug" data-level="88"><span class="aug__name">LLM Post-Training &amp; Fine-tuning (LoRA)</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
           <div class="aug" data-level="85"><span class="aug__name">PyTorch</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
@@ -323,7 +323,7 @@
         </div>
 
         <div class="aug-group panel reveal" style="--d:.1s">
-          <div class="panel__tag mono">// SYSTEMS</div>
+          <div class="panel__tag mono">// ENGINEERING</div>
           <div class="aug" data-level="94"><span class="aug__name">Python</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
           <div class="aug" data-level="82"><span class="aug__name">RL Environment Design &amp; Reward Hardening</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
           <div class="aug" data-level="80"><span class="aug__name">Modal · Kaggle · GPU orchestration</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
@@ -333,7 +333,7 @@
         </div>
 
         <div class="aug-group panel panel--wide reveal" style="--d:.2s">
-          <div class="panel__tag mono">// LOADOUT</div>
+          <div class="panel__tag mono">// TOOLS</div>
           <div class="chips">
             <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">Transformers</span>
             <span class="chip">GRPO</span><span class="chip">LoRA</span><span class="chip">Qwen</span><span class="chip">mlx-lm</span>
@@ -378,7 +378,7 @@
         <li class="log reveal" style="--d:.15s">
           <span class="log__time mono">2024</span>
           <div class="log__body">
-            <h3>Inverse RL era</h3>
+            <h3>Inverse reinforcement learning</h3>
             <p>Maximum-Entropy IRL for grid navigation and nonparametric Bayesian IRL with parallel Gibbs sampling — learning what the expert actually wanted.</p>
           </div>
         </li>
@@ -411,7 +411,7 @@
       <div class="term panel reveal" id="term">
         <div class="term__bar mono">
           <span class="term__dots"><i></i><i></i><i></i></span>
-          <span>anirudh@umd:~ — zsh — 80×24</span>
+          <span>anirudh@umd:~ — portfolio shell</span>
         </div>
         <div class="term__out mono" id="term-out"></div>
         <form class="term__in mono" id="term-form" autocomplete="off">
@@ -453,7 +453,7 @@
 
   <footer class="footer mono">
     <span>© <span id="year"></span> ANIRUDH KATUPILLA</span>
-    <span class="footer__mid">BUILT WITH VANILLA HTML/CSS/JS · NO FRAMEWORKS WERE HARMED</span>
+    <span class="footer__mid">BUILT WITH VANILLA HTML · CSS · JS</span>
     <span class="footer__hint" title="try the Konami code">↑↑↓↓←→←→BA</span>
   </footer>
 

@@ -149,22 +149,22 @@ code { font-family: var(--font-mono); color: var(--c3); font-size: 0.9em; }
 }
 @keyframes noise { 0%{transform:translate(0,0)} 25%{transform:translate(-2%,1%)} 50%{transform:translate(1%,-2%)} 75%{transform:translate(2%,2%)} 100%{transform:translate(-1%,-1%)} }
 
-/* ---------- cursor ---------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; mix-blend-mode: difference; }
+/* ---------- cursor: minimal crosshair ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; }
 .cursor__ring {
-  position: absolute; width: 34px; height: 34px; left: -17px; top: -17px;
-  border: 1px solid var(--c1); border-radius: 50%;
-  transition: transform .18s, border-color .18s, width .18s, height .18s, left .18s, top .18s;
+  position: absolute; width: 22px; height: 22px; left: -11px; top: -11px;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s;
 }
-.cursor__ring::before, .cursor__ring::after { content: ''; position: absolute; background: var(--c1); }
-.cursor__ring::before { width: 10px; height: 1px; left: 50%; top: -6px; transform: translateX(-50%) rotate(90deg); }
-.cursor__ring::after { width: 10px; height: 1px; left: 50%; bottom: -6px; transform: translateX(-50%) rotate(90deg); }
-.cursor__dot { position: absolute; width: 4px; height: 4px; left: -2px; top: -2px; background: var(--c1); }
-.cursor__label { position: absolute; left: 24px; top: 14px; font-family: var(--font-mono); font-size: 11px; color: var(--c1); letter-spacing: .15em; white-space: nowrap; opacity: 0; transition: opacity .15s; }
-.cursor.hover .cursor__ring { width: 52px; height: 52px; left: -26px; top: -26px; border-color: var(--c2); border-style: dashed; animation: spin 3s linear infinite; }
-.cursor.hover .cursor__label { opacity: 1; }
-.cursor.down .cursor__ring { transform: scale(.8); }
-@keyframes spin { to { transform: rotate(360deg); } }
+.cursor__ring::before, .cursor__ring::after { content: ''; position: absolute; background: var(--c1); opacity: .9; }
+.cursor__ring::before { left: 0; right: 0; top: 50%; height: 1px; mask: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%); -webkit-mask: linear-gradient(90deg, #000 35%, transparent 35% 65%, #000 65%); }
+.cursor__ring::after  { top: 0; bottom: 0; left: 50%; width: 1px; mask: linear-gradient(#000 35%, transparent 35% 65%, #000 65%); -webkit-mask: linear-gradient(#000 35%, transparent 35% 65%, #000 65%); }
+.cursor__dot { position: absolute; width: 3px; height: 3px; left: -1.5px; top: -1.5px; background: var(--c1); border-radius: 50%; box-shadow: 0 0 6px var(--c1); }
+.cursor__label { position: absolute; left: 18px; top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--c1); letter-spacing: .18em; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.cursor.hover .cursor__ring { transform: scale(1.7) rotate(45deg); }
+.cursor.hover .cursor__ring::before, .cursor.hover .cursor__ring::after { background: var(--c2); }
+.cursor.hover .cursor__dot { background: var(--c2); box-shadow: 0 0 6px var(--c2); }
+.cursor.hover .cursor__label { opacity: 1; transform: none; }
+.cursor.down .cursor__ring { transform: scale(.75); }
 
 /* ---------- HUD ---------- */
 .hud { position: fixed; width: 28px; height: 28px; z-index: 950; pointer-events: none; border: 1px solid var(--c1); opacity: .7; }
@@ -281,8 +281,8 @@ main { position: relative; z-index: 1; }
 @media (max-width: 900px) { .dossier { grid-template-columns: 1fr; } }
 .idcard { display: flex; flex-direction: column; gap: 22px; }
 .idcard__avatar { position: relative; width: 150px; height: 150px; margin: 0 auto; display: grid; place-items: center; }
-.idcard__ring { position: absolute; inset: 0; border: 1px dashed var(--c1); border-radius: 50%; animation: spin 14s linear infinite; }
-.idcard__ring::after { content:''; position:absolute; inset: 10px; border: 1px solid var(--c2); border-radius: 50%; border-left-color: transparent; border-right-color: transparent; }
+.idcard__ring { position: absolute; inset: 0; border: 1px solid var(--c1); border-radius: 50%; opacity: .8; }
+.idcard__ring::after { content:''; position:absolute; inset: 10px; border: 1px solid var(--c2); border-radius: 50%; opacity: .6; }
 .idcard__face { font-size: 44px; color: #fff; font-weight: 700; text-shadow: var(--glow1); letter-spacing: .05em; }
 .idcard__scan { position: absolute; left: 20px; right: 20px; height: 2px; background: var(--c1); box-shadow: var(--glow1); animation: scan 2.4s ease-in-out infinite; opacity: .8; }
 @keyframes scan { 0%,100% { top: 25px; } 50% { top: 125px; } }

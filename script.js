@@ -40,7 +40,7 @@
     'ML grad student @ UMD',
     'training LLMs with GRPO',
     'building verifiable-reward RL environments',
-    'making neural nets obey Navier–Stokes',
+    'physics-informed deep learning',
     'recovering rewards with inverse RL',
     'open to research & internships',
   ];
@@ -68,12 +68,12 @@
     ['[ OK ] mounting /dev/cortex', 'ok'],
     ['[ OK ] loading weights: qwen2.5-1.5b-lora.safetensors', 'ok'],
     ['[ OK ] reward model online — hardening against exploits', 'ok'],
-    ['[WARN] detected reward hacking attempt... patched', 'warn'],
+    ['[WARN] reward-hacking probe detected — hardening applied', 'warn'],
     ['[ OK ] sandboxed executor: read-only, 2s timeout', 'ok'],
     ['[ OK ] navier-stokes residual: 1.3e-4', 'ok'],
     ['[ OK ] GRPO policy converged (KL 0.021)', 'ok'],
     ['[ OK ] handshake with api.github.com', 'ok'],
-    ['>> ACCESS GRANTED. welcome, visitor.', 'ok'],
+    ['>> ACCESS GRANTED.', 'ok'],
   ];
   let bootDone = false;
   const finishBoot = () => {
@@ -402,18 +402,18 @@
   const CMDS = {
     help: () => print(
 `<span class="hl">available commands</span>
-  <span class="cmd">whoami</span>      who is this guy
+  <span class="cmd">whoami</span>      profile summary
   <span class="cmd">projects</span>    list data shards
   <span class="cmd">open</span> &lt;n&gt;    open project n on GitHub
   <span class="cmd">skills</span>      print the loadout
   <span class="cmd">contact</span>     uplink channels
   <span class="cmd">neofetch</span>    system info
   <span class="cmd">theme</span> &lt;x&gt;   neon | amber | toxic | ice
-  <span class="cmd">train</span>       run a GRPO step (totally real)
+  <span class="cmd">train</span>       simulate a GRPO step
   <span class="cmd">matrix</span>      ...
   <span class="cmd">clear</span>       clear terminal
-<span class="dim">tip: ↑/↓ for history, tab does nothing, sudo does less.</span>`),
-    whoami: () => print(`<span class="ok">anirudh</span> — Machine Learning grad student at the University of Maryland.\nI train LLMs with reinforcement learning against rewards that can't be faked.\nPreviously: inverse RL, Bayesian inference, physics-informed deep learning.`),
+<span class="dim">tip: ↑/↓ for history.</span>`),
+    whoami: () => print(`<span class="ok">anirudh</span> — Machine Learning grad student at the University of Maryland.\nI train LLMs with reinforcement learning against rewards that can't be faked.\nBackground: inverse RL, Bayesian inference, physics-informed deep learning.`),
     projects: () => print(PROJECTS.map(([n, d, u], i) => `  <span class="hl">[${i + 1}]</span> <span class="cmd">${n.padEnd(34)}</span><span class="dim">${d}</span>${u ? '' : ' <span class="dim">(private/wip)</span>'}`).join('\n')),
     open: (arg) => {
       const i = parseInt(arg, 10) - 1, p = PROJECTS[i];
@@ -434,7 +434,7 @@
 <span class="cmd">     ▲ ▲ ▲ ▲     </span> <span class="hl">Host:</span>    University of Maryland
 <span class="cmd">    ▲       ▲    </span> <span class="hl">Shell:</span>   zsh + uv
 <span class="cmd">   ▲ ▲     ▲ ▲   </span> <span class="hl">GPU:</span>     Apple Silicon (local) / Modal (remote)
-<span class="cmd">  ▲   ▲   ▲   ▲  </span> <span class="hl">Memory:</span>  mostly papers
+<span class="cmd">  ▲   ▲   ▲   ▲  </span> <span class="hl">Memory:</span>  papers, mostly
 <span class="cmd"> ▲ ▲ ▲ ▲ ▲ ▲ ▲ ▲ </span> <span class="hl">Uptime:</span>  ${Math.floor(performance.now() / 1000)}s on this page`),
     theme: (arg) => {
       if (!THEMES.includes(arg)) return print(`theme: choose one of ${THEMES.join(' | ')}`, 'err');
@@ -454,7 +454,7 @@
     matrix: () => { print('<span class="ok">wake up, neo…</span>'); matrixRain(); },
     overclock: () => { toggleOverclock(); print(document.documentElement.classList.contains('overclock') ? '<span class="err">OVERCLOCK ENGAGED</span>' : 'overclock disengaged'); },
     sudo: () => print(`anirudh is not in the sudoers file. This incident will be reported.`, 'err'),
-    ls: () => print(`dossier/  shards/  augments/  logs/  uplink/  <span class="dim">.secrets/</span>`),
+    ls: () => print(`dossier/  shards/  skills/  logs/  uplink/  <span class="dim">.secrets/</span>`),
     cat: (a) => print(a === '.secrets/' || a === '.secrets' ? 'cat: .secrets/: Is a directory. nice try.' : `cat: ${esc(a || '')}: No such file`, 'err'),
     cd: (a) => { const id = (a || '').replace(/[^a-z]/gi, ''); const el = document.getElementById(id); if (el) { el.scrollIntoView({ behavior: 'smooth' }); print(`→ ${id}`); } else print(`cd: no such section: ${esc(a || '')}`, 'err'); },
     clear: () => { out.innerHTML = ''; },

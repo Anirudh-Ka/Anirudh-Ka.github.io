@@ -37,11 +37,11 @@
 
   /* ---------- typed role ---------- */
   const ROLES = [
-    'ML grad student @ UMD',
-    'training LLMs with GRPO',
-    'building verifiable-reward RL environments',
-    'physics-informed deep learning',
-    'recovering rewards with inverse RL',
+    'RL for LLMs — GRPO · DPO · SFT',
+    'execution-verified RL environments',
+    'honesty steering — NeurIPS 2026 workshop',
+    'nonparametric Bayesian inverse RL — arXiv',
+    'TA, graduate reinforcement learning',
     'open to research & internships',
   ];
   const typedEl = $('#typed');
@@ -64,16 +64,11 @@
   /* ---------- boot sequence ---------- */
   const boot = $('#boot'), bootLog = $('#boot-log'), bootFill = $('#boot-fill');
   const BOOT_LINES = [
-    ['AK-BIOS v2.6.0  ::  initializing neural link', ''],
-    ['[ OK ] mounting /dev/cortex', 'ok'],
-    ['[ OK ] loading weights: qwen2.5-1.5b-lora.safetensors', 'ok'],
-    ['[ OK ] reward model online — hardening against exploits', 'ok'],
-    ['[WARN] reward-hacking probe detected — hardening applied', 'warn'],
-    ['[ OK ] sandboxed executor: read-only, 2s timeout', 'ok'],
-    ['[ OK ] navier-stokes residual: 1.3e-4', 'ok'],
-    ['[ OK ] GRPO policy converged (KL 0.021)', 'ok'],
-    ['[ OK ] handshake with api.github.com', 'ok'],
-    ['>> ACCESS GRANTED.', 'ok'],
+    ['AK-SYS  ::  loading portfolio', ''],
+    ['[ OK ] policy: qwen2.5-0.5b-lora', 'ok'],
+    ['[ OK ] reward: execution-verified', 'ok'],
+    ['[ OK ] GRPO converged (KL 0.021)', 'ok'],
+    ['>> READY.', 'ok'],
   ];
   let bootDone = false;
   const finishBoot = () => {
@@ -96,17 +91,16 @@
         span.className = cls; span.textContent = txt + '\n';
         bootLog.appendChild(span);
         bootFill.style.width = (i / BOOT_LINES.length * 100) + '%';
-        setTimeout(step, 90 + Math.random() * 220);
+        setTimeout(step, 70);
       } else {
-        setTimeout(finishBoot, 500);
+        setTimeout(finishBoot, 180);
       }
     };
     step();
     sessionStorage.setItem('ak-booted', '1');
   }
-  $('#boot-skip').addEventListener('click', finishBoot);
-  boot.addEventListener('keydown', e => { if (e.key === 'Escape') finishBoot(); });
-  setTimeout(finishBoot, 6500); // hard cap
+  boot.addEventListener('click', finishBoot);
+  setTimeout(finishBoot, 900); // hard cap: never gate the page for more than a second
 
   /* ---------- geometric shape field ---------- */
   const canvas = $('#net'), ctx = canvas.getContext('2d');
@@ -262,10 +256,10 @@
     entries.forEach(en => {
       if (!en.isIntersecting) return;
       statObs.unobserve(en.target);
-      const el = en.target, target = +el.dataset.count, dur = 1200, t0 = performance.now();
+      const el = en.target, target = +el.dataset.count, dec = +(el.dataset.decimals || 0), dur = 1200, t0 = performance.now();
       const run = (t) => {
         const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * e);
+        el.textContent = (target * e).toFixed(dec);
         if (p < 1) requestAnimationFrame(run);
       };
       requestAnimationFrame(run);
@@ -340,11 +334,15 @@
     if (s < 86400 * 30) return `${Math.floor(s / 86400)}d ago`;
     return `${Math.floor(s / (86400 * 30))}mo ago`;
   };
-  fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=6`)
+  // The list is baked into the HTML at build time; a successful live call refreshes it,
+  // a failed or rate-limited one leaves the baked list in place.
+  fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=10`)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(repos => {
+      const fresh = repos.filter(r => !r.fork && r.name !== 'Anirudh-Ka.github.io').slice(0, 6);
+      if (!fresh.length) return;
       feed.innerHTML = '';
-      repos.filter(r => !r.fork).slice(0, 6).forEach(r => {
+      fresh.forEach(r => {
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.name; a.dataset.cursor = 'JACK IN';
@@ -353,9 +351,8 @@
         meta.innerHTML = `${r.language ? `<span class="lang">${r.language}</span> · ` : ''}${ago(r.pushed_at)}`;
         li.append(a, meta); feed.appendChild(li);
       });
-      if (!feed.children.length) feed.innerHTML = '<li class="dim">no public activity</li>';
     })
-    .catch(() => { feed.innerHTML = '<li class="dim">uplink rate-limited — <a href="https://github.com/' + GH_USER + '" target="_blank" rel="noopener">view on GitHub ↗</a></li>'; });
+    .catch(() => { /* keep the baked list */ });
 
   /* ---------- terminal ---------- */
   const out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
@@ -366,12 +363,13 @@
     out.scrollTop = out.scrollHeight;
   };
   const PROJECTS = [
-    ['code-repair-rl', 'RL post-training of a code LLM w/ verifiable rewards', 'https://github.com/Anirudh-Ka/code-repair-rl'],
-    ['LeagueTST', 'GRPO-trained LLM architect for PatchTST forecasters', null],
-    ['text2sql-rl', 'execution-verified text-to-SQL RL environment', null],
+    ['code-repair-rl', 'LLM program repair, 29.1% → 71.2% solve rate', 'https://github.com/Anirudh-Ka/code-repair-rl'],
+    ['np_bayes_irl', 'nonparametric Bayesian IRL, ARI 1.000, arXiv:2607.09886', 'https://arxiv.org/abs/2607.09886'],
+    ['truth-serum', 'honesty steering, NeurIPS 2026 workshop challenge', null],
+    ['LeagueTST', 'RL-trained LLM for PatchTST architecture search', null],
     ['PINN-Pipe-Network-Pressure', 'physics-informed NN w/ Navier–Stokes in the loss', 'https://github.com/Anirudh-Ka/PINN-Pipe-Network-Pressure'],
-    ['np_bayes_irl', 'nonparametric Bayesian IRL, parallel Gibbs', 'https://github.com/Anirudh-Ka/np_bayes_irl'],
     ['Grid-Navigation-using-MaxEnt-IRL', 'MaxEnt inverse RL navigation', 'https://github.com/Anirudh-Ka/Grid-Navigation-using-MaxEnt-IRL'],
+    ['SAGE', '5-agent LangGraph growth engine', 'https://github.com/Anirudh-Ka/SAGE'],
     ['wholesale-po-pipeline', 'AI purchase-order validation (FastAPI + Claude + n8n)', 'https://github.com/Anirudh-Ka/wholesale-po-pipeline'],
   ];
   const CMDS = {
@@ -388,20 +386,24 @@
   <span class="cmd">matrix</span>      ...
   <span class="cmd">clear</span>       clear terminal
 <span class="dim">tip: ↑/↓ for history.</span>`),
-    whoami: () => print(`<span class="ok">anirudh</span> — Machine Learning grad student at the University of Maryland.\nI train LLMs with reinforcement learning against rewards that can't be faked.\nBackground: inverse RL, Bayesian inference, physics-informed deep learning.`),
+    whoami: () => print(`<span class="ok">anirudh</span> — Applied ML M.S. candidate at the University of Maryland, RL for LLMs.\nGRPO, DPO and SFT post-training · execution-verified environments · honesty steering · inverse RL.\narXiv author · Kaggle silver medalist · TA for graduate reinforcement learning.`),
     projects: () => print(PROJECTS.map(([n, d, u], i) => `  <span class="hl">[${i + 1}]</span> <span class="cmd">${n.padEnd(34)}</span><span class="dim">${d}</span>${u ? '' : ' <span class="dim">(private/wip)</span>'}`).join('\n')),
     open: (arg) => {
       const i = parseInt(arg, 10) - 1, p = PROJECTS[i];
       if (!p) return print(`open: usage: open &lt;1-${PROJECTS.length}&gt;`, 'err');
-      if (!p[2]) return print(`${p[0]}: repository is private or pre-publication. ask me about it.`, 'err');
+      if (!p[2]) return print(`${p[0]}: competition or course entry, no public repository yet. ask me about it.`, 'err');
       print(`opening <a href="${p[2]}" target="_blank" rel="noopener">${p[2]}</a> …`);
       window.open(p[2], '_blank', 'noopener');
     },
-    skills: () => print(`<span class="hl">core:</span>    RL (GRPO/PPO/IRL) · LLM post-training · PyTorch · Bayesian/MCMC · PINNs · time-series
-<span class="hl">systems:</span> Python · RL env design · reward hardening · Modal/Kaggle · FastAPI · SQLite · MLX · Claude API`),
+    skills: () => print(`<span class="hl">rl:</span>     GRPO · DPO · SFT · LoRA · reward design · inverse RL · activation steering · TRL · vLLM
+<span class="hl">ml:</span>     PyTorch · JAX · scikit-learn · CNNs · GANs · time-series · MCMC
+<span class="hl">agents:</span> LangGraph · LangChain · Claude/OpenAI APIs · RAG · tool use
+<span class="hl">infra:</span>  Python · SQL · C++ · Ray · SLURM · Docker · FastAPI · Modal`),
     contact: () => print(`<span class="hl">github</span>    <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener">github.com/${GH_USER}</a>
-<span class="hl">linkedin</span>  see UPLINK section
-<span class="hl">email</span>     see UPLINK section`),
+<span class="hl">linkedin</span>  <a href="https://www.linkedin.com/in/anirudh-katupilla" target="_blank" rel="noopener">linkedin.com/in/anirudh-katupilla</a>
+<span class="hl">arxiv</span>     <a href="https://arxiv.org/abs/2607.09886" target="_blank" rel="noopener">arxiv.org/abs/2607.09886</a>
+<span class="hl">resume</span>    <a href="Anirudh_Katupilla_Resume.pdf" target="_blank" rel="noopener">Anirudh_Katupilla_Resume.pdf</a>
+<span class="hl">email</span>     <a href="mailto:anirudhkoff@gmail.com">anirudhkoff@gmail.com</a>`),
     neofetch: () => print(
 `<span class="cmd">        ▲        </span> <span class="hl">anirudh</span>@<span class="hl">umd</span>
 <span class="cmd">       ▲ ▲       </span> ------------------

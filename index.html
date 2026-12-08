@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANIRUDH.KATUPILLA // ML Engineer</title>
+  <meta name="description" content="Anirudh Katupilla — Machine Learning grad student at UMD. Reinforcement learning, LLM post-training, physics-informed neural networks.">
+  <meta property="og:title" content="ANIRUDH.KATUPILLA // ML Engineer">
+  <meta property="og:description" content="RL · LLM post-training · PINNs · Bayesian inference. Portfolio terminal online.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060a'/%3E%3Cpath d='M6 26 L16 6 L26 26 M10 19 H22' stroke='%2300f0ff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== BOOT SEQUENCE ===== -->
+  <div id="boot" class="boot" aria-live="polite">
+    <div class="boot__inner">
+      <pre id="boot-log" class="boot__log"></pre>
+      <div class="boot__bar"><span id="boot-fill"></span></div>
+      <button id="boot-skip" class="boot__skip">[ SKIP ▸ ]</button>
+    </div>
+  </div>
+
+  <!-- ===== BACKGROUND LAYERS ===== -->
+  <canvas id="net" class="bg-net" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <span class="cursor__ring"></span>
+    <span class="cursor__dot"></span>
+    <span class="cursor__label"></span>
+  </div>
+
+  <!-- ===== HUD FRAME ===== -->
+  <div class="hud hud--tl" aria-hidden="true"></div>
+  <div class="hud hud--tr" aria-hidden="true"></div>
+  <div class="hud hud--bl" aria-hidden="true"></div>
+  <div class="hud hud--br" aria-hidden="true"></div>
+
+  <div class="hud-status" aria-hidden="true">
+    <span class="hud-status__item"><i class="dot"></i>LINK:STABLE</span>
+    <span class="hud-status__item" id="hud-clock">--:--:--</span>
+    <span class="hud-status__item" id="hud-fps">-- FPS</span>
+    <span class="hud-status__item" id="hud-scroll">SCR 000%</span>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-cursor="HOME">
+      <span class="nav__logo-mark">▲</span>
+      <span class="nav__logo-text">A.K<span class="blink">_</span></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#dossier" data-cursor="OPEN">01<span>/DOSSIER</span></a>
+      <a href="#shards" data-cursor="OPEN">02<span>/PROJECTS</span></a>
+      <a href="#augments" data-cursor="OPEN">03<span>/STACK</span></a>
+      <a href="#logs" data-cursor="OPEN">04<span>/LOGS</span></a>
+      <a href="#terminal" data-cursor="EXEC">05<span>/TERMINAL</span></a>
+      <a href="#uplink" data-cursor="PING">06<span>/CONTACT</span></a>
+    </nav>
+    <button id="theme-btn" class="nav__theme" data-cursor="SWAP" title="Switch palette">
+      <span class="nav__theme-swatch"></span>PALETTE
+    </button>
+    <button id="menu-btn" class="nav__burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+      <div class="hero__meta mono">
+        <span>// SUBJECT_ID: AK-2026</span>
+        <span>// CLEARANCE: PUBLIC</span>
+        <span>// LOC: COLLEGE PARK, MD</span>
+      </div>
+
+      <h1 class="hero__name glitch" data-text="ANIRUDH KATUPILLA">ANIRUDH KATUPILLA</h1>
+
+      <div class="hero__role mono">
+        <span class="hero__prompt">&gt;</span>
+        <span id="typed" class="typed"></span><span class="caret">█</span>
+      </div>
+
+      <p class="hero__blurb">
+        Machine Learning grad student at the <b>University of Maryland</b>. I post-train LLMs with
+        reinforcement learning, build verifiable-reward environments, and occasionally force neural
+        networks to obey Navier–Stokes.
+      </p>
+
+      <div class="hero__cta">
+        <a href="#shards" class="btn btn--primary" data-cursor="OPEN">
+          <span class="btn__corner"></span>ACCESS PROJECTS
+        </a>
+        <a href="#terminal" class="btn btn--ghost" data-cursor="EXEC">
+          <span class="btn__corner"></span>OPEN TERMINAL
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__n" data-count="7">0</span><span class="stat__l">RL SYSTEMS SHIPPED</span></div>
+        <div class="stat"><span class="stat__n" data-count="18">0</span><span class="stat__l">PUBLIC REPOS</span></div>
+        <div class="stat"><span class="stat__n" data-count="1">0</span><span class="stat__l">PHYSICS LAW ENFORCED</span></div>
+        <div class="stat"><span class="stat__n" data-count="99">0</span><span class="stat__l">% UPTIME ON COFFEE</span></div>
+      </div>
+
+      <div class="hero__scroll mono" aria-hidden="true">SCROLL TO DECRYPT ▼</div>
+    </section>
+
+    <!-- ===== DOSSIER / ABOUT ===== -->
+    <section class="section" id="dossier">
+      <div class="section__head">
+        <span class="section__num mono">01</span>
+        <h2 class="section__title">DOSSIER</h2>
+        <span class="section__line"></span>
+      </div>
+
+      <div class="dossier">
+        <div class="dossier__card panel reveal">
+          <div class="panel__tag mono">// IDENTITY</div>
+          <div class="idcard">
+            <div class="idcard__avatar">
+              <div class="idcard__ring"></div>
+              <div class="idcard__face mono">AK</div>
+              <div class="idcard__scan"></div>
+            </div>
+            <dl class="idcard__fields mono">
+              <dt>NAME</dt><dd>Anirudh Katupilla</dd>
+              <dt>ROLE</dt><dd>ML Grad Student · Researcher</dd>
+              <dt>ORG</dt><dd>University of Maryland</dd>
+              <dt>FOCUS</dt><dd>RL · LLM post-training · PINNs</dd>
+              <dt>STATUS</dt><dd><span class="status-ok">● OPEN TO OPPORTUNITIES</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="dossier__text panel reveal" style="--d:.1s">
+          <div class="panel__tag mono">// BRIEF</div>
+          <p>
+            I work at the seam between <em>learning</em> and <em>verification</em>. Most of my recent
+            projects share a shape: take a model, put it in an environment where the reward can't be
+            faked — a compiler, a SQL executor, a physics equation — and train it until it stops
+            cheating and starts being right.
+          </p>
+          <p>
+            Before LLMs ate everything I was doing inverse reinforcement learning: recovering reward
+            functions from expert demonstrations with Maximum Entropy IRL and nonparametric Bayesian
+            methods. That background is why I care so much about <em>what</em> a model is optimizing,
+            not just how fast.
+          </p>
+          <p class="mono dim">
+            &gt; interests: GRPO · reward hacking · program repair · time-series forecasting · Bayesian inference<br>
+            &gt; hardware: Apple Silicon for local runs, Modal/Kaggle for the heavy lifting
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS / DATA SHARDS ===== -->
+    <section class="section" id="shards">
+      <div class="section__head">
+        <span class="section__num mono">02</span>
+        <h2 class="section__title">DATA SHARDS</h2>
+        <span class="section__line"></span>
+        <span class="section__hint mono">hover to decrypt</span>
+      </div>
+
+      <div class="shards">
+
+        <article class="shard reveal" data-tilt>
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_01</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="code-repair-rl">code-repair-rl</h3>
+          <p class="shard__desc decrypt" data-text="RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model fixes broken programs; the test suite decides if it gets paid.">RL post-training of a code LLM on a program-repair environment with verifiable rewards. The model fixes broken programs; the test suite decides if it gets paid.</p>
+          <ul class="shard__tags mono">
+            <li>GRPO</li><li>LLM</li><li>Verifiable Rewards</li><li>Python</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka/code-repair-rl" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.05s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_02</span>
+            <span class="shard__status status-warn">● IN TRAINING</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="LeagueTST">LeagueTST</h3>
+          <p class="shard__desc decrypt" data-text="An LLM architect (Qwen2.5-1.5B + LoRA) trained with GRPO against a league of rivals to configure PatchTST-style forecasters — benchmarked against random search, evolution, TPE and ASHA under equal compute.">An LLM architect (Qwen2.5-1.5B + LoRA) trained with GRPO against a league of rivals to configure PatchTST-style forecasters — benchmarked against random search, evolution, TPE and ASHA under equal compute.</p>
+          <ul class="shard__tags mono">
+            <li>GRPO</li><li>NAS</li><li>Time Series</li><li>PatchTST</li>
+          </ul>
+          <div class="shard__foot">
+            <span class="shard__link shard__link--off">RESEARCH · PRE-REGISTERED</span>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.1s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_03</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="text2sql-rl">text2sql-rl</h3>
+          <p class="shard__desc decrypt" data-text="Execution-verified text-to-SQL RL environment: sandboxed read-only SQLite executor, seeded task generator across three difficulty tiers, anti-reward-hacking checks, and a benchmark harness for API or local mlx-lm models.">Execution-verified text-to-SQL RL environment: sandboxed read-only SQLite executor, seeded task generator across three difficulty tiers, anti-reward-hacking checks, and a benchmark harness for API or local mlx-lm models.</p>
+          <ul class="shard__tags mono">
+            <li>RL Env</li><li>SQLite</li><li>Sandboxing</li><li>mlx-lm</li>
+          </ul>
+          <div class="shard__foot">
+            <span class="shard__link shard__link--off">ENVIRONMENT · WIP</span>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.15s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_04</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="PINN Pipe-Network Pressure">PINN Pipe-Network Pressure</h3>
+          <p class="shard__desc decrypt" data-text="Physics-Informed Neural Network predicting pressure distribution across pipe networks by embedding Navier–Stokes and Darcy–Weisbach directly into the loss. The physics is the regularizer.">Physics-Informed Neural Network predicting pressure distribution across pipe networks by embedding Navier–Stokes and Darcy–Weisbach directly into the loss. The physics is the regularizer.</p>
+          <ul class="shard__tags mono">
+            <li>PINN</li><li>PyTorch</li><li>Fluid Dynamics</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka/PINN-Pipe-Network-Pressure" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.2s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_05</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="Nonparametric Bayesian IRL">Nonparametric Bayesian IRL</h3>
+          <p class="shard__desc decrypt" data-text="Nonparametric Bayesian inverse reinforcement learning with parallelized Gibbs sampling — recovering a distribution over reward functions from demonstrations instead of a single point estimate.">Nonparametric Bayesian inverse reinforcement learning with parallelized Gibbs sampling — recovering a distribution over reward functions from demonstrations instead of a single point estimate.</p>
+          <ul class="shard__tags mono">
+            <li>IRL</li><li>Bayesian</li><li>MCMC</li><li>NumPy</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka/np_bayes_irl" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.25s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_06</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="MaxEnt IRL Grid Navigation">MaxEnt IRL Grid Navigation</h3>
+          <p class="shard__desc decrypt" data-text="Maximum Entropy Inverse RL system that learns to navigate around obstacles purely from expert demonstrations — inferring the reward, then planning against it.">Maximum Entropy Inverse RL system that learns to navigate around obstacles purely from expert demonstrations — inferring the reward, then planning against it.</p>
+          <ul class="shard__tags mono">
+            <li>MaxEnt IRL</li><li>Planning</li><li>Python</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka/Grid-Navigation-using-MaxEnt-IRL" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard reveal" data-tilt style="--d:.3s">
+          <div class="shard__head mono">
+            <span class="shard__id">SHARD_07</span>
+            <span class="shard__status status-ok">● ACTIVE</span>
+          </div>
+          <h3 class="shard__title decrypt" data-text="Wholesale PO Pipeline">Wholesale PO Pipeline</h3>
+          <p class="shard__desc decrypt" data-text="AI-powered purchase-order validation pipeline for wholesale footwear operations — FastAPI + SQLite backend, Claude API for document understanding, n8n for orchestration.">AI-powered purchase-order validation pipeline for wholesale footwear operations — FastAPI + SQLite backend, Claude API for document understanding, n8n for orchestration.</p>
+          <ul class="shard__tags mono">
+            <li>FastAPI</li><li>Claude API</li><li>n8n</li><li>Applied AI</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka/wholesale-po-pipeline" target="_blank" rel="noopener" data-cursor="JACK IN">SOURCE ↗</a>
+          </div>
+          <span class="shard__glare"></span>
+        </article>
+
+        <article class="shard shard--feed reveal" style="--d:.35s">
+          <div class="shard__head mono">
+            <span class="shard__id">LIVE_FEED</span>
+            <span class="shard__status status-ok"><i class="dot"></i>GITHUB</span>
+          </div>
+          <h3 class="shard__title">RECENT PUSHES</h3>
+          <ul id="gh-feed" class="feed mono">
+            <li class="feed__loading">establishing uplink to api.github.com…</li>
+          </ul>
+          <div class="shard__foot">
+            <a class="shard__link" href="https://github.com/Anirudh-Ka" target="_blank" rel="noopener" data-cursor="JACK IN">ALL REPOS ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== AUGMENTS / SKILLS ===== -->
+    <section class="section" id="augments">
+      <div class="section__head">
+        <span class="section__num mono">03</span>
+        <h2 class="section__title">AUGMENTS</h2>
+        <span class="section__line"></span>
+      </div>
+
+      <div class="augments">
+        <div class="aug-group panel reveal">
+          <div class="panel__tag mono">// CORE_ML</div>
+          <div class="aug" data-level="92"><span class="aug__name">Reinforcement Learning (GRPO, PPO, IRL)</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="88"><span class="aug__name">LLM Post-Training &amp; Fine-tuning (LoRA)</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="85"><span class="aug__name">PyTorch</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="80"><span class="aug__name">Bayesian Inference &amp; MCMC</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="78"><span class="aug__name">Physics-Informed NNs</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="76"><span class="aug__name">Time-Series Forecasting</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+        </div>
+
+        <div class="aug-group panel reveal" style="--d:.1s">
+          <div class="panel__tag mono">// SYSTEMS</div>
+          <div class="aug" data-level="94"><span class="aug__name">Python</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="82"><span class="aug__name">RL Environment Design &amp; Reward Hardening</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="80"><span class="aug__name">Modal · Kaggle · GPU orchestration</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="75"><span class="aug__name">FastAPI · SQLite · n8n</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="72"><span class="aug__name">Claude API · agentic pipelines</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+          <div class="aug" data-level="70"><span class="aug__name">MLX (Apple Silicon local inference)</span><span class="aug__bar"><i></i></span><span class="aug__pct mono">0%</span></div>
+        </div>
+
+        <div class="aug-group panel panel--wide reveal" style="--d:.2s">
+          <div class="panel__tag mono">// LOADOUT</div>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">Transformers</span>
+            <span class="chip">GRPO</span><span class="chip">LoRA</span><span class="chip">Qwen</span><span class="chip">mlx-lm</span>
+            <span class="chip">SQLite</span><span class="chip">FastAPI</span><span class="chip">Modal</span><span class="chip">Kaggle</span>
+            <span class="chip">Jupyter</span><span class="chip">uv</span><span class="chip">pytest</span><span class="chip">Git</span>
+            <span class="chip">n8n</span><span class="chip">Claude API</span><span class="chip">Optuna/TPE</span><span class="chip">ASHA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOGS / TIMELINE ===== -->
+    <section class="section" id="logs">
+      <div class="section__head">
+        <span class="section__num mono">04</span>
+        <h2 class="section__title">SYSTEM LOGS</h2>
+        <span class="section__line"></span>
+      </div>
+
+      <ol class="logs">
+        <li class="log reveal">
+          <span class="log__time mono">2025 → NOW</span>
+          <div class="log__body">
+            <h3>M.S. Machine Learning — University of Maryland</h3>
+            <p>Graduate coursework and independent research in reinforcement learning and LLM post-training. Solo research project on RL-trained LLM architects for time-series forecasters.</p>
+          </div>
+        </li>
+        <li class="log reveal" style="--d:.05s">
+          <span class="log__time mono">2025</span>
+          <div class="log__body">
+            <h3>Verifiable-reward RL environments</h3>
+            <p>Built <code>code-repair-rl</code> and <code>text2sql-rl</code>: sandboxed executors, seeded task generators, and reward functions hardened against the model gaming them.</p>
+          </div>
+        </li>
+        <li class="log reveal" style="--d:.1s">
+          <span class="log__time mono">2025</span>
+          <div class="log__body">
+            <h3>Medical imaging — RSNA knee challenge (team)</h3>
+            <p>Team entry with CoAtNet-based models, out-of-fold prediction registry, and a shared experiment vault on Kaggle.</p>
+          </div>
+        </li>
+        <li class="log reveal" style="--d:.15s">
+          <span class="log__time mono">2024</span>
+          <div class="log__body">
+            <h3>Inverse RL era</h3>
+            <p>Maximum-Entropy IRL for grid navigation and nonparametric Bayesian IRL with parallel Gibbs sampling — learning what the expert actually wanted.</p>
+          </div>
+        </li>
+        <li class="log reveal" style="--d:.2s">
+          <span class="log__time mono">2024</span>
+          <div class="log__body">
+            <h3>Physics-informed deep learning</h3>
+            <p>PINN for pipe-network pressure with Navier–Stokes and Darcy–Weisbach baked into the loss.</p>
+          </div>
+        </li>
+        <li class="log reveal log--edit" style="--d:.25s">
+          <span class="log__time mono">EDIT ME</span>
+          <div class="log__body">
+            <h3>Previous roles / undergrad</h3>
+            <p>Add internships, undergraduate degree and awards here in <code>index.html</code>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== TERMINAL ===== -->
+    <section class="section" id="terminal">
+      <div class="section__head">
+        <span class="section__num mono">05</span>
+        <h2 class="section__title">TERMINAL</h2>
+        <span class="section__line"></span>
+        <span class="section__hint mono">type <b>help</b></span>
+      </div>
+
+      <div class="term panel reveal" id="term">
+        <div class="term__bar mono">
+          <span class="term__dots"><i></i><i></i><i></i></span>
+          <span>anirudh@umd:~ — zsh — 80×24</span>
+        </div>
+        <div class="term__out mono" id="term-out"></div>
+        <form class="term__in mono" id="term-form" autocomplete="off">
+          <label for="term-input" class="term__prompt">anirudh@umd:~$</label>
+          <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="terminal input">
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== UPLINK / CONTACT ===== -->
+    <section class="section" id="uplink">
+      <div class="section__head">
+        <span class="section__num mono">06</span>
+        <h2 class="section__title">UPLINK</h2>
+        <span class="section__line"></span>
+      </div>
+
+      <div class="uplink panel reveal">
+        <div class="uplink__text">
+          <div class="panel__tag mono">// HANDSHAKE</div>
+          <h3 class="uplink__title">Open to research collaborations, internships and interesting problems.</h3>
+          <p>If you're working on RL for LLMs, verifiable rewards, or anything where a model has to be <em>provably</em> right, I want to hear about it.</p>
+        </div>
+        <div class="uplink__links">
+          <a class="ulink" href="https://github.com/Anirudh-Ka" target="_blank" rel="noopener" data-cursor="JACK IN">
+            <span class="ulink__k mono">GITHUB</span><span class="ulink__v">github.com/Anirudh-Ka</span>
+          </a>
+          <a class="ulink" href="https://www.linkedin.com/in/CHANGE-ME" target="_blank" rel="noopener" data-cursor="JACK IN">
+            <span class="ulink__k mono">LINKEDIN</span><span class="ulink__v">linkedin.com/in/CHANGE-ME</span>
+          </a>
+          <a class="ulink" href="mailto:CHANGE-ME@example.com" data-cursor="PING">
+            <span class="ulink__k mono">EMAIL</span><span class="ulink__v">CHANGE-ME@example.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> ANIRUDH KATUPILLA</span>
+    <span class="footer__mid">BUILT WITH VANILLA HTML/CSS/JS · NO FRAMEWORKS WERE HARMED</span>
+    <span class="footer__hint" title="try the Konami code">↑↑↓↓←→←→BA</span>
+  </footer>
+
+  <div id="toast" class="toast mono" role="status"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

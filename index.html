@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anirudh Katupilla — ML grad student, RL for LLMs</title>
-  <meta name="description" content="Anirudh Katupilla — Applied ML M.S. candidate at the University of Maryland focused on reinforcement learning for LLMs: GRPO, DPO and SFT post-training, execution-verified environments, honesty steering and inverse RL.">
+  <meta name="description" content="Anirudh Katupilla: Applied ML M.S. candidate at the University of Maryland. RL post-training against rewards you can only measure, not differentiate: hidden test suites and LLM judges. Inverse RL on arXiv, Kaggle silver, RL teaching assistant.">
   <meta property="og:title" content="Anirudh Katupilla — RL for LLMs">
-  <meta property="og:description" content="GRPO · DPO · SFT post-training, execution-verified environments, honesty steering, inverse RL. arXiv author, Kaggle silver medalist, RL teaching assistant.">
+  <meta property="og:description" content="RL post-training against measured rewards: execution-verified code repair, honesty steering, Bayesian inverse RL. arXiv author, Kaggle silver medalist, RL teaching assistant.">
   <meta name="theme-color" content="#0b0b0d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0d'/%3E%3Cpolygon points='16,4 29,28 3,28' fill='%23d4ff00'/%3E%3Ccircle cx='16' cy='20' r='4' fill='%230b0b0d'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,9 +103,10 @@
       </div>
 
       <p class="hero__blurb">
-        Applied ML M.S. candidate at the <b>University of Maryland</b>, focused on reinforcement learning
-        for LLMs: GRPO, DPO and SFT post-training, execution-verified environments, honesty steering and
-        inverse RL. arXiv author, Kaggle silver medalist and teaching assistant for a graduate RL course.
+        Applied ML M.S. candidate at the <b>University of Maryland</b>. I post-train small models with
+        reinforcement learning against rewards that come out of a tool, not a gradient: a hidden test suite,
+        an LLM judge. Most of the work is on the reward and the controls around it: keeping it out of the
+        policy's reach, cheap to evaluate, faithful to the task. arXiv author, Kaggle silver medalist, RL teaching assistant.
       </p>
 
       <div class="hero__cta">
@@ -151,7 +152,7 @@
               <dt>NAME</dt><dd>Anirudh Katupilla</dd>
               <dt>ROLE</dt><dd>M.S. Applied ML candidate · RL TA</dd>
               <dt>ORG</dt><dd>University of Maryland</dd>
-              <dt>FOCUS</dt><dd>RL for LLMs · post-training · inverse RL</dd>
+              <dt>FOCUS</dt><dd>RL post-training · execution-verified rewards · inverse RL</dd>
               <dt>STATUS</dt><dd><span class="status-ok">● OPEN TO OPPORTUNITIES</span></dd>
             </dl>
           </div>
@@ -160,19 +161,18 @@
         <div class="dossier__text panel reveal" style="--d:.1s">
           <div class="panel__tag mono">// BRIEF</div>
           <p>
-            I work at the seam between <em>learning</em> and <em>verification</em>. My recent projects share
-            a shape: put a model in an environment where the reward can't be faked — a hidden test suite,
-            a leaderboard replay, a held-out demonstrator — and train it until genuine correctness, not
-            reward exploitation, is what improves.
+            I work at the seam between <em>learning</em> and <em>verification</em>. My projects share a
+            shape: the reward is something a tool reports (a hidden test suite, an honesty judge),
+            the policy never sees it directly, and every RL claim has to survive an equal-budget comparison
+            against the simplest baseline that could have produced it.
           </p>
           <p>
-            That runs from post-training a small LLM for program repair with GRPO, DPO and SFT, to
-            steering 27B-to-31B reasoning models toward honesty for a NeurIPS 2026 workshop challenge,
-            to recovering reward distributions from mixed demonstrators with nonparametric Bayesian
-            inverse RL, now on arXiv.
+            That runs from post-training a small LLM for program repair with GRPO, DPO and SFT, to honesty
+            steering for 30B reasoning models at a NeurIPS 2026 workshop challenge, to nonparametric
+            Bayesian inverse RL, now on arXiv.
           </p>
           <p class="mono dim">
-            &gt; interests: GRPO · DPO · reward design · activation steering · inverse RL · MCMC<br>
+            &gt; interests: GRPO · DPO · reward design · equal-budget baselines · inverse RL · MCMC<br>
             &gt; compute: Modal, UMD Zaratan HPC (SLURM + Ray), Apple Silicon for local runs
           </p>
         </div>
@@ -195,9 +195,9 @@
             <span class="shard__id">SHARD_01</span>
             <span class="shard__status status-ok">● ACTIVE</span>
           </div>
-          <div class="shard__stat"><span class="shard__stat-n">29.1% → 71.2%</span><span class="shard__stat-l mono">HELD-OUT SOLVE RATE, 416 TASKS, 3 SEEDS</span></div>
+          <div class="shard__stat"><span class="shard__stat-n">29.1% → 71.2%</span><span class="shard__stat-l mono">HELD-OUT SOLVE RATE, 416 TASKS · SFT AND GRPO AT 3 SEEDS</span></div>
           <h3 class="shard__title decrypt" data-text="code-repair-rl">code-repair-rl</h3>
-          <p class="shard__desc decrypt" data-text="Post-training a small LLM (Qwen2.5-0.5B) for program repair in an execution-verified environment with 7 bug-mutation types and hidden unit tests. Benchmarked SFT, GRPO, DPO and GRPO with a learned inverse-RL reward; SFT reached 71.2% and GRPO 65.5%.">Post-training a small LLM (Qwen2.5-0.5B) for program repair in an execution-verified environment with 7 bug-mutation types and hidden unit tests. Benchmarked SFT, GRPO, DPO and GRPO with a learned inverse-RL reward; SFT reached 71.2% and GRPO 65.5%.</p>
+          <p class="shard__desc decrypt" data-text="Post-training Qwen2.5-0.5B for program repair against unit tests the policy never sees, across 7 bug-mutation types. Benchmarked SFT, GRPO, DPO and GRPO with a learned inverse-RL reward on 416 held-out tasks; SFT reached 71.2% and GRPO 65.5% from a 29.1% base, 3 seeds each.">Post-training Qwen2.5-0.5B for program repair against unit tests the policy never sees, across 7 bug-mutation types. Benchmarked SFT, GRPO, DPO and GRPO with a learned inverse-RL reward on 416 held-out tasks; SFT reached 71.2% and GRPO 65.5% from a 29.1% base, 3 seeds each.</p>
           <ul class="shard__tags mono">
             <li>GRPO</li><li>DPO</li><li>SFT</li><li>LoRA</li><li>TRL</li><li>Modal</li>
           </ul>
@@ -209,7 +209,7 @@
           <span class="shard__scan" aria-hidden="true"></span>
         </article>
 
-        <article class="shard reveal" data-tilt style="--d:0.05s">
+        <article class="shard reveal" data-tilt style="--d:0.1s">
           <div class="shard__head mono">
             <span class="shard__id">SHARD_02</span>
             <span class="shard__status status-ok">● PUBLISHED</span>
@@ -231,11 +231,11 @@
         <article class="shard reveal" data-tilt style="--d:0.1s">
           <div class="shard__head mono">
             <span class="shard__id">SHARD_03</span>
-            <span class="shard__status status-ok">● NEURIPS 2026 WS</span>
+            <span class="shard__status status-warn">● RESULTS PENDING</span>
           </div>
-          <div class="shard__stat"><span class="shard__stat-n">0.84 → 0.93</span><span class="shard__stat-l mono">MEAN HONESTY GAIN, 507 GENERATIONS</span></div>
+          <div class="shard__stat"><span class="shard__stat-n">0 / 507</span><span class="shard__stat-l mono">EMPTY ANSWERS IN THE FINAL ENTRY · SUBMITTED DEC 5, 2026</span></div>
           <h3 class="shard__title decrypt" data-text="Truth Serum: Steerability Challenge">Truth Serum: Steerability Challenge</h3>
-          <p class="shard__desc decrypt" data-text="Steering pipelines that reduce dishonesty in three 27B-to-31B reasoning models (Qwen3, Gemma 4, Granite 4) while preserving capability. RL-gated activation steering and a prompt-level controller, chosen by Monte Carlo replay of the public leaderboard, scored with a local LLM-judge harness. Team of 3.">Steering pipelines that reduce dishonesty in three 27B-to-31B reasoning models (Qwen3, Gemma 4, Granite 4) while preserving capability. RL-gated activation steering and a prompt-level controller, chosen by Monte Carlo replay of the public leaderboard, scored with a local LLM-judge harness. Team of 3.</p>
+          <p class="shard__desc decrypt" data-text="Honesty steering for Qwen3-27B, Gemma-4-31B and Granite-4-30B under a score that charges 3x for any capability or instruction-following regression. Built the local eval harness (resampling, guard scoring), derived the scoring rule and verified it on 107 public rows, and chose between variants by Monte Carlo replay of the leaderboard. The final entry is a prompt-only controller chosen by that replay. NeurIPS 2026 workshop challenge, team of 3, final results pending.">Honesty steering for Qwen3-27B, Gemma-4-31B and Granite-4-30B under a score that charges 3x for any capability or instruction-following regression. Built the local eval harness (resampling, guard scoring), derived the scoring rule and verified it on 107 public rows, and chose between variants by Monte Carlo replay of the leaderboard. The final entry is a prompt-only controller chosen by that replay. NeurIPS 2026 workshop challenge, team of 3, final results pending.</p>
           <ul class="shard__tags mono">
             <li>Activation Steering</li><li>vLLM</li><li>LLM-as-Judge</li><li>Hugging Face</li>
           </ul>
@@ -250,11 +250,11 @@
         <article class="shard reveal" data-tilt style="--d:0.15s">
           <div class="shard__head mono">
             <span class="shard__id">SHARD_04</span>
-            <span class="shard__status status-warn">● IN REVIEW</span>
+            <span class="shard__status status-ok">● COMPLETE</span>
           </div>
-          <div class="shard__stat"><span class="shard__stat-n">EQUAL COMPUTE</span><span class="shard__stat-l mono">PRE-REGISTERED TEST PROTOCOL</span></div>
+          <div class="shard__stat"><span class="shard__stat-n">EQUAL COMPUTE</span><span class="shard__stat-l mono">PRE-REGISTERED PROTOCOL, SEED-LEVEL PERMUTATION TESTS</span></div>
           <h3 class="shard__title decrypt" data-text="LeagueTST">LeagueTST</h3>
-          <p class="shard__desc decrypt" data-text="An RL-trained language model for PatchTST configuration search, evaluated against random search, evolution, TPE and ASHA under equal compute. Designed the pre-registered protocol, seed-level permutation tests and an early-epoch referee that screens candidates at a fraction of full training cost. Team of 3.">An RL-trained language model for PatchTST configuration search, evaluated against random search, evolution, TPE and ASHA under equal compute. Designed the pre-registered protocol, seed-level permutation tests and an early-epoch referee that screens candidates at a fraction of full training cost. Team of 3.</p>
+          <p class="shard__desc decrypt" data-text="An RL-trained language model (Qwen2.5-1.5B, LoRA, GRPO) as a PatchTST configuration searcher, against random search, evolution, TPE and ASHA at equal compute. Pre-registered protocol, seed-level permutation tests and an early-epoch referee that rejects candidates after a fraction of training. Course project, team of 3.">An RL-trained language model (Qwen2.5-1.5B, LoRA, GRPO) as a PatchTST configuration searcher, against random search, evolution, TPE and ASHA at equal compute. Pre-registered protocol, seed-level permutation tests and an early-epoch referee that rejects candidates after a fraction of training. Course project, team of 3.</p>
           <ul class="shard__tags mono">
             <li>GRPO</li><li>NAS</li><li>PatchTST</li><li>Time Series</li>
           </ul>
@@ -376,13 +376,13 @@
         <div class="panel reveal">
           <div class="panel__tag mono">// RL &amp; POST-TRAINING</div>
           <div class="chips">
-            <span class="chip">GRPO</span><span class="chip">DPO</span><span class="chip">SFT</span><span class="chip">LoRA</span><span class="chip">Reward design</span><span class="chip">Inverse RL</span><span class="chip">Activation steering</span><span class="chip">Policy gradients</span><span class="chip">Actor-critic</span><span class="chip">TRL</span><span class="chip">vLLM</span>
+            <span class="chip">GRPO</span><span class="chip">PPO</span><span class="chip">DPO</span><span class="chip">SFT</span><span class="chip">LoRA</span><span class="chip">Execution-verified rewards</span><span class="chip">Equal-budget baselines</span><span class="chip">Inverse RL</span><span class="chip">Policy gradients</span><span class="chip">Actor-critic</span><span class="chip">TRL</span><span class="chip">vLLM</span>
           </div>
         </div>
         <div class="panel reveal" style="--d:.05s">
           <div class="panel__tag mono">// ML</div>
           <div class="chips">
-            <span class="chip">PyTorch</span><span class="chip">JAX</span><span class="chip">scikit-learn</span><span class="chip">CNNs</span><span class="chip">GANs</span><span class="chip">Time-series forecasting</span><span class="chip">MCMC</span><span class="chip">Dirichlet processes</span>
+            <span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">CNNs</span><span class="chip">GANs</span><span class="chip">Time-series forecasting</span><span class="chip">MCMC</span><span class="chip">Dirichlet processes</span>
           </div>
         </div>
         <div class="panel reveal" style="--d:.1s">
@@ -394,7 +394,7 @@
         <div class="panel reveal" style="--d:.15s">
           <div class="panel__tag mono">// LANGUAGES &amp; INFRA</div>
           <div class="chips">
-            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C++</span><span class="chip">Ray</span><span class="chip">SLURM</span><span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">Modal</span><span class="chip">Git</span>
+            <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Ray</span><span class="chip">SLURM</span><span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">Modal</span><span class="chip">Git</span>
           </div>
         </div>
       </div>
@@ -413,42 +413,42 @@
           <span class="log__time mono">AUG 2025 → MAY 2027</span>
           <div class="log__body">
             <h3>M.S. Applied Machine Learning — University of Maryland</h3>
-            <p>GPA 3.63 / 4.0. Coursework and independent research in reinforcement learning and LLM post-training.</p>
+            <p>GPA 3.72 / 4.0. Fall 2026: Agentic AI (A+), Advanced Machine Learning (A+), Deep Learning (A-). Independent research in RL post-training and inverse RL.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.05s">
           <span class="log__time mono">DEC 2026</span>
           <div class="log__body">
             <h3>LeagueTST — RL-trained LLM for architecture search</h3>
-            <p>Pre-registered test protocol, seed-level permutation tests and an early-epoch referee for PatchTST configuration search under equal compute. Course project, team of 3.</p>
+            <p>RL-trained LLM as a PatchTST configuration searcher vs random search, evolution, TPE and ASHA at equal compute, pre-registered with seed-level permutation tests. Course project, team of 3.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.1s">
           <span class="log__time mono">OCT → DEC 2026</span>
           <div class="log__body">
             <h3>Truth Serum: The Steerability Challenge — NeurIPS 2026 Workshop</h3>
-            <p>Honesty steering for 27B-to-31B reasoning models. RL-gated activation steering and a prompt-level controller; local LLM-judge harness raised mean honesty gain from 0.84 to 0.93 across 507 generations.</p>
+            <p>Honesty steering for Qwen3, Gemma 4 and Granite 4 under a 3x regression penalty. Built the local eval harness, verified the scoring rule on 107 public rows, chose the final prompt-only entry by leaderboard replay. Results pending.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.15s">
           <span class="log__time mono">AUG → DEC 2026</span>
           <div class="log__body">
             <h3>Teaching Assistant — MSAI/MSML 635 Reinforcement Learning, UMD</h3>
-            <p>Weekly office hours for 40 graduate students on MDPs, temporal-difference learning, policy gradients and actor-critic methods; grade five coding assignments and the group project.</p>
+            <p>Ran weekly office hours for about 40 graduate students on MDPs, temporal-difference learning, policy gradients and actor-critic methods; graded five coding assignments and the group project.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.2s">
           <span class="log__time mono">NOV 2026</span>
           <div class="log__body">
             <h3>code-repair-rl — post-training a small LLM for program repair</h3>
-            <p>Execution-verified environment with 7 bug-mutation types and hidden tests. Held-out solve rate on 416 tasks from 29.1% to 71.2% (SFT) and 65.5% (GRPO), 3 seeds each.</p>
+            <p>Environment with 7 bug-mutation types, rewarded only by hidden tests. Held-out solve rate on 416 tasks from 29.1% to 71.2% (SFT) and 65.5% (GRPO), 3 seeds each.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.25s">
           <span class="log__time mono">OCT 2026</span>
           <div class="log__body">
             <h3>Kaggle Silver Medal — RSNA Knee Abnormality Detection</h3>
-            <p>182nd of 6,300 teams and 28th on the efficiency leaderboard. Led a 3-person team on 12-label MRI classification over 570 GB of DICOM data with a hierarchical CNN with attention pooling.</p>
+            <p>182nd of about 6,300 teams and 28th on the efficiency leaderboard. Three-person team; 12-label knee MRI classification over 570 GB of DICOM with weak labels mined from radiology reports.</p>
           </div>
         </li>
         <li class="log reveal" style="--d:0.3s">

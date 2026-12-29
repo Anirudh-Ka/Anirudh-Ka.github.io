@@ -42,6 +42,7 @@
     'honesty steering — NeurIPS 2026 workshop',
     'nonparametric Bayesian inverse RL — arXiv',
     'TA, graduate reinforcement learning',
+    'audits: did the RL earn its gain?',
     'open to research & internships',
   ];
   const typedEl = $('#typed');
@@ -67,7 +68,7 @@
     ['AK-SYS  ::  loading portfolio', ''],
     ['[ OK ] policy: qwen2.5-0.5b-lora', 'ok'],
     ['[ OK ] reward: execution-verified', 'ok'],
-    ['[ OK ] GRPO converged (KL 0.021)', 'ok'],
+    ['[ OK ] baselines: equal budget', 'ok'],
     ['>> READY.', 'ok'],
   ];
   let bootDone = false;

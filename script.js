@@ -19,15 +19,15 @@
   };
 
   /* ---------- palette ---------- */
-  const THEMES = ['lime', 'blue', 'pink', 'orange'];
+  const THEMES = ['aquarium', 'violet', 'coral', 'sand'];
   const applyTheme = (t) => {
-    if (t === 'lime') document.documentElement.removeAttribute('data-theme');
+    if (t === 'aquarium') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('ak-theme-v3', t); } catch (_) {}
+    try { localStorage.setItem('ak-theme-v4', t); } catch (_) {}
   };
-  let theme = 'lime';
-  try { theme = localStorage.getItem('ak-theme-v3') || 'lime'; } catch (_) {}
-  if (!THEMES.includes(theme)) theme = 'lime';
+  let theme = 'aquarium';
+  try { theme = localStorage.getItem('ak-theme-v4') || 'aquarium'; } catch (_) {}
+  if (!THEMES.includes(theme)) theme = 'aquarium';
   applyTheme(theme);
   $('#theme-btn').addEventListener('click', () => {
     theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
@@ -382,7 +382,7 @@
   <span class="cmd">skills</span>      print the loadout
   <span class="cmd">contact</span>     uplink channels
   <span class="cmd">neofetch</span>    system info
-  <span class="cmd">theme</span> &lt;x&gt;   lime | blue | pink | orange
+  <span class="cmd">theme</span> &lt;x&gt;   aquarium | violet | coral | sand
   <span class="cmd">train</span>       simulate a GRPO step
   <span class="cmd">matrix</span>      ...
   <span class="cmd">clear</span>       clear terminal

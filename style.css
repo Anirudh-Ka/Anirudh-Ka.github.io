@@ -1,24 +1,24 @@
 /* =========================================================
    ANIRUDH.KATUPILLA — portfolio
-   Visual language: graphic realism. Flat vector slabs, acid
-   accents on black and paper, dither fades, registration marks.
+   Visual language: graphic realism. Flat vector slabs, aquarium
+   accents on navy and paper, dither fades, registration marks.
    Accent tokens swap via [data-theme] on <html>.
    ========================================================= */
 
 :root {
-  --ink: #0b0b0d;
-  --ink-2: #141418;
-  --paper: #ecebe3;
-  --paper-2: #dddcd2;
-  --text-on-ink: #ecebe3;
-  --text-on-paper: #0b0b0d;
-  --dim: #8b8b86;
-  --c1: #d4ff00;      /* acid lime */
-  --c2: #2e5bff;      /* electric blue */
-  --c3: #ff3d8f;      /* hot pink */
-  --c4: #ff5c00;      /* safety orange */
-  --ok: #d4ff00;
-  --warn: #ff5c00;
+  --ink: #0f1a26;
+  --ink-2: #15222f;
+  --paper: #e8eef3;
+  --paper-2: #d6e0e8;
+  --text-on-ink: #e8eef3;
+  --text-on-paper: #0f1a26;
+  --dim: #8a98a6;
+  --c1: #60deec;      /* tank cyan */
+  --c2: #7634c4;      /* fin violet */
+  --c3: #c6223a;      /* betta red */
+  --c4: #a0ecf4;      /* fin tip */
+  --ok: #60deec;
+  --warn: #c6223a;
   --font-display: 'Archivo', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, Menlo, monospace;
@@ -27,13 +27,13 @@
   --dither: radial-gradient(circle, currentColor 0.8px, transparent 0.9px);
   --gutter: 52px;
   /* legacy aliases used by scripts */
-  --bg: var(--ink); --text: var(--text-on-ink); --panel-border: rgba(236,235,227,.18); --grid: transparent;
+  --bg: var(--ink); --text: var(--text-on-ink); --panel-border: rgba(232,238,243,.18); --grid: transparent;
   --glow1: none; --glow2: none;
 }
-:root[data-theme="blue"]   { --c1: #2e5bff; --c2: #d4ff00; --c3: #ff3d8f; --shadow-c: 6px 6px 0 var(--c1); }
-:root[data-theme="pink"]   { --c1: #ff3d8f; --c2: #2e5bff; --c3: #d4ff00; --shadow-c: 6px 6px 0 var(--c1); }
-:root[data-theme="orange"] { --c1: #ff5c00; --c2: #2e5bff; --c3: #d4ff00; --shadow-c: 6px 6px 0 var(--c1); }
-:root.overclock { --c1: #ff3d8f; --c2: #d4ff00; --c3: #2e5bff; }
+:root[data-theme="violet"] { --c1: #9b6cf0; --c2: #60deec; --c3: #c6223a; --shadow-c: 6px 6px 0 var(--c1); }
+:root[data-theme="coral"]  { --c1: #ff6b78; --c2: #60deec; --c3: #7634c4; --shadow-c: 6px 6px 0 var(--c1); }
+:root[data-theme="sand"]   { --c1: #e6c48a; --c2: #60deec; --c3: #c6223a; --shadow-c: 6px 6px 0 var(--c1); }
+:root.overclock { --c1: #ff6b78; --c2: #60deec; --c3: #7634c4; }
 :root.overclock body { animation: shake .25s steps(2) infinite; }
 @keyframes shake { 0%{transform:translate(0,0)} 50%{transform:translate(1px,-1px)} 100%{transform:translate(-1px,1px)} }
 
@@ -344,3 +344,7 @@ main { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- tank ---------- */
+.tank { margin: 28px 0 0; max-width: 840px; border: 2px solid var(--paper); box-shadow: var(--shadow-c); background: #161a22; line-height: 0; }
+.tank img { width: 100%; height: auto; display: block; image-rendering: pixelated; }

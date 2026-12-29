@@ -346,5 +346,5 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- tank ---------- */
-.tank { margin: 28px 0 0; max-width: 840px; border: 2px solid var(--paper); box-shadow: var(--shadow-c); background: #161a22; line-height: 0; }
+.tank { margin: 24px 0 0; max-width: 600px; line-height: 0; }
 .tank img { width: 100%; height: auto; display: block; image-rendering: pixelated; }

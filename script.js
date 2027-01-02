@@ -289,8 +289,8 @@
   /* ---------- decrypt / scramble text ---------- */
   const GLYPHS = '!<>-_\\/[]{}—=+*^?#░▒▓█01アイウエオカキクケコ';
   const scrambling = new WeakSet();
-  function scramble(el, duration = 700) {
-    if (scrambling.has(el) || reduced) return;
+  function scramble(el, duration = 700, force = false) {
+    if (scrambling.has(el) || (reduced && !force)) return;
     scrambling.add(el);
     const target = el.dataset.text || el.textContent;
     const len = target.length, t0 = performance.now();
@@ -310,8 +310,15 @@
     };
     requestAnimationFrame(run);
   }
-  function decryptAll(shard) { $$('.decrypt', shard).forEach((el, i) => setTimeout(() => scramble(el, 600 + i * 300), i * 120)); }
-  $$('.shard').forEach(sh => sh.addEventListener('pointerenter', () => decryptAll(sh)));
+  function decryptAll(shard, force = false) { $$('.decrypt', shard).forEach((el, i) => setTimeout(() => scramble(el, 900 + i * 300, force), i * 120)); }
+  // Hover, keyboard focus and tap all trigger the decrypt, even with reduced motion on (it is user-initiated).
+  $$('.shard').forEach(sh => {
+    sh.tabIndex = sh.tabIndex < 0 ? 0 : sh.tabIndex;
+    sh.addEventListener('pointerenter', () => decryptAll(sh, true));
+    sh.addEventListener('focus', () => decryptAll(sh, true));
+    sh.addEventListener('click', e => { if (!e.target.closest('a')) decryptAll(sh, true); });
+  });
+  if (!matchMedia('(hover: hover)').matches) $$('.section__hint').forEach(h => { if (/hover to decrypt/i.test(h.textContent)) h.textContent = 'tap to decrypt'; });
 
   /* ---------- tilt + glare ---------- */
   if (!reduced && matchMedia('(hover: hover)').matches) {
